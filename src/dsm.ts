@@ -26,7 +26,9 @@ async function read<T>(ctx: Context, api: string, path: string, init?: Parameter
   const response = await ctx.fetch(`${server(ctx)}/webapi/${path}`, init)
   const location = response.headers.location
   if (response.status >= 300 && response.status < 400 && location) {
-    throw new Error(`This address forwards to another. Use ${new URL(location, server(ctx)).origin} instead.`)
+    const { origin } = new URL(location, server(ctx))
+    // A web page that only moves within its own address isn't DSM.
+    throw new Error(origin === new URL(server(ctx)).origin ? 'There’s no Synology NAS at this address.' : `This address forwards to another. Use ${origin} instead.`)
   }
   const text = await response.text()
   if (response.status === 400 && /https port/i.test(text)) throw new Error('This port needs https:// in front of the address.')

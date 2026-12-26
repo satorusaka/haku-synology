@@ -165,7 +165,9 @@ const sensors: Sensor[] = [
 let told = ''
 const signature = ({ info, volumes = [], drives = [] }: Found) => JSON.stringify([info?.name, volumes.map(({ id, name }) => [id, name]), drives.map(({ id, name }) => [id, name])])
 
-export const { catalog, refresh } = defineRuntimeModule<{ address: string; account: string }>({
+export const { identify, catalog, refresh } = defineRuntimeModule<{ address: string; account: string }>({
+  identify: async ctx => await has(ctx, 'SYNO.API.Auth') ? 'Synology NAS' : null,
+
   async catalog(ctx) {
     forgetApis()
     // Fails when the address or the sign-in is wrong, which the other parts would only log.

@@ -1,8 +1,8 @@
 // Runs the module in Haku's own sandbox against a made-up NAS.
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { ModuleError } from 'haku-sdk/testing'
-import { disk, password, refuse, start, volume } from './nas.ts'
+import { ModuleError, startModule } from 'haku-sdk/testing'
+import { disk, now, password, refuse, start, volume } from './nas.ts'
 
 const login = 'SYNO.API.Auth login', load = 'SYNO.Core.System.Utilization get', shelf = 'SYNO.Storage.CGI.Storage load_info', system = 'SYNO.Core.System info'
 const rejects = (work: Promise<unknown>, pattern: RegExp, key?: boolean) => assert.rejects(work, error => {
@@ -215,4 +215,13 @@ test('a new drive makes Haku list again', async () => {
   nas.module.advance(minutes(11))
   await nas.module.refresh()
   assert.equal(nas.module.reloads, 1)
+})
+
+test('the Test button names Synology, and sends nothing of the Owner’s', async () => {
+  const answering = (answer: () => Response) => startModule({ settings: { address: '192.168.1.20:5000', account: 'haku', password: 'made-up-password' }, now, respond: ({ url }) => url.pathname === '/webapi/query.cgi' ? answer() : new Response('', { status: 404 }) })
+  await using module = await answering(() => Response.json({ success: true, data: { 'SYNO.API.Auth': { path: 'entry.cgi', minVersion: 1, maxVersion: 7 } } }))
+  assert.equal(await module.identify('address'), 'Synology NAS')
+  assert.ok(module.requests.length === 1 && module.requests.every(({ method, headers }) => method === 'GET' && !headers.authorization && !headers['x-api-key'] && !headers['x-emby-token'] && !headers['x-plex-token']))
+  await using other = await answering(() => new Response('<html>'))
+  await rejects(other.identify('address'), /no .+ at this address/)
 })
