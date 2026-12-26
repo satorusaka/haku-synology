@@ -1,5 +1,5 @@
 // What the four widgets share: their colours and the small pieces they are made of.
-import { frame, glide, icon, level, mapClamp, modify, paint, rect, scene, sceneSize, stack, text, value, when } from 'haku-sdk/widgets'
+import { frame, glide, icon, joined, level, mapClamp, modify, paint, rect, scene, sceneSize, stack, text, value, when } from 'haku-sdk/widgets'
 import type { WidgetNode, WidgetPredicate, WidgetRef } from 'haku-sdk/widgets'
 import type { State } from './capabilities.ts'
 
@@ -55,3 +55,10 @@ export const said = (state: WidgetRef, words: Words, points = 12) => either(
 export const bar = (percent: WidgetRef, height: number, ink = 'fill') => modify(scene('fill', [
   rect(0, 0, sceneSize.width, height, 'rail', height / 2), glide(rect(0, 0, mapClamp(percent, 0, 100, 0, sceneSize.width), height, ink, height / 2)),
 ], { equivalent: percent, fallback: 'No reading' }), frame({ width: 'fill', height }))
+
+/** "2 more volumes": the line for the rows that don't fit. Haku can't always tell how many. */
+export const more = (one: string, other: string) => ({ text: words, count }: Readonly<Record<'text' | 'count', WidgetRef>>) => {
+  const line = (noun?: string) => text(noun ? joined(' ', words, noun) : words, 'label', { size: 11, leading: 'tight', numerals: 'proportional' })
+  return stack({ axis: 'horizontal', align: 'center', justify: 'start', gap: 0 },
+    when(line(one), { field: count, equals: 1 }), when(line(other), { field: count, above: 1 }), when(line(), { field: count, present: false }))
+}
