@@ -21,6 +21,7 @@ var __module = (() => {
   var module_exports = {};
   __export(module_exports, {
     catalog: () => catalog,
+    identify: () => identify,
     refresh: () => refresh
   });
 
@@ -157,7 +158,8 @@ var __module = (() => {
     const response = await ctx.fetch(`${server(ctx)}/webapi/${path}`, init);
     const location = response.headers.location;
     if (response.status >= 300 && response.status < 400 && location) {
-      throw new Error(`This address forwards to another. Use ${new URL(location, server(ctx)).origin} instead.`);
+      const { origin } = new URL(location, server(ctx));
+      throw new Error(origin === new URL(server(ctx)).origin ? "There\u2019s no Synology NAS at this address." : `This address forwards to another. Use ${origin} instead.`);
     }
     const text = await response.text();
     if (response.status === 400 && /https port/i.test(text)) throw new Error("This port needs https:// in front of the address.");
@@ -524,7 +526,8 @@ var __module = (() => {
   ];
   var told = "";
   var signature = ({ info: info2, volumes = [], drives: drives2 = [] }) => JSON.stringify([info2?.name, volumes.map(({ id, name }) => [id, name]), drives2.map(({ id, name }) => [id, name])]);
-  var { catalog, refresh } = defineRuntimeModule({
+  var { identify, catalog, refresh } = defineRuntimeModule({
+    identify: async (ctx) => await has(ctx, "SYNO.API.Auth") ? "Synology NAS" : null,
     async catalog(ctx) {
       forgetApis();
       await loadNow(ctx);

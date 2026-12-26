@@ -12,7 +12,7 @@ export default defineExtension({
   icon: 'dns',
   iconFile: 'icon.png',
   repository: 'satorusaka/haku-synology',
-  version: '1.0.1',
+  version: '1.0.2',
   haku: '0.2.0',
   widgets: [nasWidget, storageWidget, drivesWidget, backupsWidget],
   capabilities: [nas, storage, drives, backups],
