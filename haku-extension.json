@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "id": "satorusaka.synology",
+  "title": "Synology",
+  "description": "How your Synology NAS is doing: load, space, drives and backups.",
+  "icon": "dns",
+  "repository": "satorusaka/haku-synology",
+  "version": "1.0.0",
+  "compatibility": {
+    "serverMajor": 1,
+    "haku": "0.2.0"
+  },
+  "sdk": "0.4.0",
+  "iconFile": {
+    "path": "release/icon.png",
+    "sha256": "82587df68df855c8af673be3480581eb00615159b5ac8ef43476caf1df32dbf9"
+  },
+  "widgets": [
+    {
+      "path": "release/satorusaka.synology.backups.widget.json",
+      "sha256": "1b435519819dac6acb3f8e4052819b4ed871dbef72eda9eb717dfacb787330e3"
+    },
+    {
+      "path": "release/satorusaka.synology.drives.widget.json",
+      "sha256": "5188e36d4471f7102e598bc332299a6990785ba8247d4a63984d5cf434b4a73c"
+    },
+    {
+      "path": "release/satorusaka.synology.nas.widget.json",
+      "sha256": "a11c2ae81e89f34527d8035bb336987ead2eaa2259c4e80020bb7604e140314d"
+    },
+    {
+      "path": "release/satorusaka.synology.storage.widget.json",
+      "sha256": "0327b464c70ab88030fccd9ddd861bca3ce28ffdce529d94da89d5cac0c4c484"
+    }
+  ],
+  "capabilities": [
+    {
+      "path": "release/satorusaka.synology.backups.v1.capability.json",
+      "sha256": "a34e605d778d3c3a943a3668f026e414971579b878f9d2a65d5f6cc0834171fb"
+    },
+    {
+      "path": "release/satorusaka.synology.drives.v1.capability.json",
+      "sha256": "6ef72deeafb1a86e5d6a73a39549fe9a6656b9f715f1336055d93b7742cf1b68"
+    },
+    {
+      "path": "release/satorusaka.synology.nas.v1.capability.json",
+      "sha256": "c491349f740b725eb97f7a4f41180f824aa598a23911c6ea2a38568c906f4d56"
+    },
+    {
+      "path": "release/satorusaka.synology.storage.v1.capability.json",
+      "sha256": "35cfd4f3406599959806ee3915bf3d85426722f0cd7a224b4fc56e03c8f75660"
+    }
+  ],
+  "connection": {
+    "settings": [
+      {
+        "key": "address",
+        "label": "NAS address",
+        "type": "address"
+      },
+      {
+        "key": "account",
+        "label": "User name"
+      },
+      {
+        "key": "password",
+        "label": "Password",
+        "secret": true
+      }
+    ],
+    "apiKey": {
+      "setting": "password"
+    }
+  },
+  "runtime": {
+    "module": {
+      "path": "release/runtime.js",
+      "sha256": "76f5d8c503fa33f29db737c34db4f301468c08442e4006540925551185362d31"
+    },
+    "refreshSeconds": 30,
+    "local": [
+      {
+        "setting": "address",
+        "protocols": [
+          "http",
+          "https"
+        ],
+        "purpose": "Reads load, volumes, drives and backup results from your NAS. It changes nothing"
+      }
+    ],
+    "sendTo": {
+      "password": [
+        "local:address"
+      ]
+    }
+  }
+}
