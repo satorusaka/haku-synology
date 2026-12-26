@@ -5,12 +5,12 @@
   "description": "How your Synology NAS is doing: load, space, drives and backups.",
   "icon": "dns",
   "repository": "satorusaka/haku-synology",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": {
     "serverMajor": 1,
     "haku": "0.2.0"
   },
-  "sdk": "0.4.0",
+  "sdk": "0.6.0",
   "iconFile": {
     "path": "release/icon.png",
     "sha256": "82587df68df855c8af673be3480581eb00615159b5ac8ef43476caf1df32dbf9"
@@ -22,7 +22,7 @@
     },
     {
       "path": "release/satorusaka.synology.drives.widget.json",
-      "sha256": "5188e36d4471f7102e598bc332299a6990785ba8247d4a63984d5cf434b4a73c"
+      "sha256": "d7c042ac4bd5c51200f7b7ba9cb621a41c58bcd61d091dfd33754bd61632818a"
     },
     {
       "path": "release/satorusaka.synology.nas.widget.json",
@@ -30,7 +30,7 @@
     },
     {
       "path": "release/satorusaka.synology.storage.widget.json",
-      "sha256": "0327b464c70ab88030fccd9ddd861bca3ce28ffdce529d94da89d5cac0c4c484"
+      "sha256": "1bd75344176ec49d880a580c8e0c4856bad8ff834f546ec50d7c62fb91c9bd5a"
     }
   ],
   "capabilities": [

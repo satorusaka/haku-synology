@@ -1,7 +1,7 @@
 import { arc, fitList, frame, glide, input, joined, level, mapClamp, modify, padding, preview, scene, sceneText, stack, text, when, widget } from 'haku-sdk/widgets'
 import type { WidgetRef } from 'haku-sdk/widgets'
 import { most, storage as capability } from './capabilities.ts'
-import { apart, bar, column, heading, is, line, lines, mark, middle, name, nothing, palette, reading, row, said, soft, some, spread, wide } from './parts.ts'
+import { apart, bar, column, heading, is, line, lines, mark, middle, more, name, nothing, palette, reading, row, said, soft, some, spread, wide } from './parts.ts'
 import type { Item } from './parts.ts'
 
 const storage = input('storage', capability.name)
@@ -25,9 +25,9 @@ const volume = (tall: boolean) => (item: Item) => modify(lines(tall ? 6 : 5,
   ...(tall ? [apart(8, said(item.state!, item.note!), soft(joined(' of ', item.usedText!, item.totalText!)))] : []),
 ), padding({ horizontal: 0, vertical: tall ? 7 : 4 }))
 const volumes = (tall: boolean) => when(column(tall ? 8 : 6, heading('hard_drive', 'Storage'),
-  fitList(f('volumes'), { limit: most.volumes, row: volume(tall), remainderNoun: { one: 'volume', other: 'volumes' } })), something)
+  fitList(f('volumes'), { limit: most.volumes, row: volume(tall), remainder: more('volume', 'volumes') })), something)
 
-const base = widget('satorusaka.synology.storage', '1.0.0', 'Storage', [storage], {
+const base = widget('satorusaka.synology.storage', '1.0.1', 'Storage', [storage], {
   '2x1': column(0, when(level(text(f('notice'), 'body', { size: 12, lines: 3 }), 'secondary'), is(f('count'), 0)), when(spread(4, apart(6, wide(name(f('name'))), reading(f('used'), '%')), warned(f('full'), ink => bar(f('used'), 7, ink)), free(top)), something)),
   '2x2': column(0, empty, when(spread(4, row(6, mark(f('state'), 15), wide(name(f('name')))), middle(0, ring(74)), middle(0, free(top))), something)),
   '4x2': column(0, empty, volumes(false)),
