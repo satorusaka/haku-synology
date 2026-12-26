@@ -1,0 +1,122 @@
+{
+  "name": "satorusaka.synology.storage.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "count",
+      "notice",
+      "name",
+      "state",
+      "note",
+      "used",
+      "usedText",
+      "totalText",
+      "freeText",
+      "full",
+      "volumes"
+    ],
+    "properties": {
+      "count": {
+        "type": "number"
+      },
+      "notice": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "name": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "state": {
+        "type": "string",
+        "maxLength": 12,
+        "enum": [
+          "good",
+          "warn",
+          "bad",
+          "busy",
+          "idle"
+        ]
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 48
+      },
+      "used": {
+        "type": "number"
+      },
+      "usedText": {
+        "type": "string",
+        "maxLength": 16
+      },
+      "totalText": {
+        "type": "string",
+        "maxLength": 16
+      },
+      "freeText": {
+        "type": "string",
+        "maxLength": 16
+      },
+      "full": {
+        "type": "boolean"
+      },
+      "volumes": {
+        "type": "array",
+        "maxItems": 16,
+        "items": {
+          "type": "object",
+          "required": [
+            "name",
+            "state",
+            "note",
+            "used",
+            "usedText",
+            "totalText",
+            "freeText",
+            "full"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "state": {
+              "type": "string",
+              "maxLength": 12,
+              "enum": [
+                "good",
+                "warn",
+                "bad",
+                "busy",
+                "idle"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "used": {
+              "type": "number"
+            },
+            "usedText": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "totalText": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "freeText": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "full": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}

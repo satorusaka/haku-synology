@@ -1,0 +1,85 @@
+{
+  "name": "satorusaka.synology.backups.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "count",
+      "state",
+      "headline",
+      "detail",
+      "notice",
+      "items"
+    ],
+    "properties": {
+      "count": {
+        "type": "number"
+      },
+      "state": {
+        "type": "string",
+        "maxLength": 12,
+        "enum": [
+          "good",
+          "warn",
+          "bad",
+          "busy",
+          "idle"
+        ]
+      },
+      "headline": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "detail": {
+        "type": "string",
+        "maxLength": 48
+      },
+      "notice": {
+        "type": "string",
+        "maxLength": 64
+      },
+      "items": {
+        "type": "array",
+        "maxItems": 24,
+        "items": {
+          "type": "object",
+          "required": [
+            "name",
+            "state",
+            "note",
+            "next",
+            "percent"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "state": {
+              "type": "string",
+              "maxLength": 12,
+              "enum": [
+                "good",
+                "warn",
+                "bad",
+                "busy",
+                "idle"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "next": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "percent": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}

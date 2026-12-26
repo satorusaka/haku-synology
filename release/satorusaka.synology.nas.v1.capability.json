@@ -1,0 +1,104 @@
+{
+  "name": "satorusaka.synology.nas.v1",
+  "report": {
+    "type": "object",
+    "required": [
+      "name",
+      "model",
+      "version",
+      "state",
+      "headline",
+      "detail",
+      "cpu",
+      "memory",
+      "used",
+      "temperature",
+      "down",
+      "up",
+      "uptime",
+      "update",
+      "day"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "model": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "version": {
+        "type": "string",
+        "maxLength": 48
+      },
+      "state": {
+        "type": "string",
+        "maxLength": 12,
+        "enum": [
+          "good",
+          "warn",
+          "bad",
+          "busy",
+          "idle"
+        ]
+      },
+      "headline": {
+        "type": "string",
+        "maxLength": 48
+      },
+      "detail": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "cpu": {
+        "type": "number",
+        "nullable": true
+      },
+      "memory": {
+        "type": "number",
+        "nullable": true
+      },
+      "used": {
+        "type": "number",
+        "nullable": true
+      },
+      "temperature": {
+        "type": "number",
+        "nullable": true
+      },
+      "down": {
+        "type": "string",
+        "maxLength": 16
+      },
+      "up": {
+        "type": "string",
+        "maxLength": 16
+      },
+      "uptime": {
+        "type": "string",
+        "maxLength": 16
+      },
+      "update": {
+        "type": "string",
+        "maxLength": 48
+      },
+      "day": {
+        "type": "array",
+        "maxItems": 24,
+        "items": {
+          "type": "object",
+          "required": [
+            "cpu"
+          ],
+          "properties": {
+            "cpu": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "actions": {}
+}
