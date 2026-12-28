@@ -1,5 +1,6 @@
 import { defineExtension } from 'haku-sdk/extension'
 import { backups, drives, nas, storage } from './src/capabilities.ts'
+import { complications } from './src/complications.ts'
 import backupsWidget from './src/backups.ts'
 import drivesWidget from './src/drives.ts'
 import nasWidget from './src/nas.ts'
@@ -12,9 +13,10 @@ export default defineExtension({
   icon: 'dns',
   iconFile: 'icon.png',
   repository: 'satorusaka/haku-synology',
-  version: '1.0.2',
-  haku: '0.2.0',
+  version: '1.1.0',
+  haku: '0.3.0',
   widgets: [nasWidget, storageWidget, drivesWidget, backupsWidget],
+  complications,
   capabilities: [nas, storage, drives, backups],
   settings: [
     { key: 'address', label: 'NAS address', type: 'address' },

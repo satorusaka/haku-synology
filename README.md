@@ -11,6 +11,8 @@ A Haku extension that shows how your Synology NAS is doing. It only reads, and c
 
 Processor, memory, temperatures, network speed and how full each volume is are sensors too.
 
+Full pages can show the NAS's health, free space, drives and backups.
+
 ## Set it up
 
 1. In DSM, create a user for Haku, without 2-factor authentication.
@@ -44,11 +46,12 @@ Needs Node 24. `npm install` brings [haku-sdk](https://github.com/satorusaka/Hak
 | `src/module.ts` | The module Haku runs in its sandbox: what to read when, and the reports |
 | `src/capabilities.ts` | What the module reports to the four widgets |
 | `src/nas.ts`, `src/storage.ts`, `src/drives.ts`, `src/backups.ts` | The widgets; `src/parts.ts` holds what they share |
+| `src/complications.ts` | The small readings for full pages |
 | `release/`, `haku-extension.json` | What Haku installs. Generated: run `npm run build` |
 
 Not yet tested on a real NAS. Synology doesn't document most of these APIs, so the answers in `test/nas.ts` follow public libraries such as [py-synologydsm-api](https://github.com/mib1185/py-synologydsm-api).
 
-A password with `&`, `%` or `+` needs a Haku that encodes it (HAK-697).
+Needs Haku 0.3.0.
 
 ## Release
 
