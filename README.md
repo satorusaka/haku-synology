@@ -5,9 +5,9 @@ A Haku extension that shows how your Synology NAS is doing. It only reads, and c
 ![The widgets](docs/widgets-dark.png)
 
 - **NAS** (2×1, 2×2, 4×2, 4×4): load, memory and space, and the first thing that needs a look. The processor's last day fills up from the moment you connect, because DSM keeps no history to ask for.
-- **Storage** (2×1, 2×2, 4×2, 4×4): how full each volume and USB disk is. Pick the NAS for all of them, where a small tile shows the fullest, or pick one volume. The bar turns amber from 90%.
-- **Drives** (2×2, 4×2, 4×4): the bays, with each drive's temperature and health.
-- **Backups** (2×2, 4×2, 4×4): Hyper Backup's last result and next run for each task, the ones with a problem first.
+- **Storage** (2×1, 2×2, 4×2 to 4×6): how full each volume and USB disk is. Pick the NAS for all of them, where a small tile shows the fullest, or pick one volume. The bar turns amber from 90%.
+- **Drives** (2×2, 4×2 to 4×6): the bays, with each drive's temperature and health.
+- **Backups** (2×2, 4×2 to 4×6): Hyper Backup's last result and next run for each task, the ones with a problem first.
 
 Processor, memory, temperatures, network speed and how full each volume is are sensors too.
 

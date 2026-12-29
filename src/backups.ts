@@ -14,10 +14,10 @@ const tall = (item: Item) => modify(column(6,
 const short = (item: Item) => modify(row(8, mark(item.state!, 16, all), wide(name(item.name!)), said(item.state!, item.note!)), padding({ horizontal: 0, vertical: 5 }))
 const tasks = (gap: number, draw: (item: Item) => ReturnType<typeof row>) => when(column(gap, heading('backup', 'Backups'), fitList(f('items'), { limit: most.tasks, overflow: 'scroll', row: draw })), something)
 
-const base = widget('satorusaka.synology.backups', '1.0.0', 'Backups', [backups], {
+const base = widget('satorusaka.synology.backups', '1.1.0', 'Backups', [backups], {
   '2x2': column(0, empty, when(spread(4, heading('backup', 'Backups'), mark(f('state'), 34, all), lines(1, name(f('headline'), 14), soft(f('detail')))), something)),
   '4x2': column(0, empty, tasks(4, short)),
-  '4x4': column(0, empty, tasks(6, tall)),
+  '4x3..4x6': column(0, empty, tasks(6, tall)),
 }, {}, palette)
 
 const task = (name: string, state: string, note: string, next: string, percent = 0) => ({ name, state, note, next, percent })
