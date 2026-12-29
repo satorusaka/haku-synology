@@ -26,10 +26,10 @@ const top = heading('dns', 'Drives', headline)
 const drive = (item: Item) => modify(row(10, light(item.state!), wide(name(item.name!)), said(item.state!, item.note!), modify(column(0, stack({ axis: 'horizontal', justify: 'end' }, soft(item.kind!))), frame({ width: 36 }))), frame({ width: 'fill', height: 25 }))
 
 const empty = nothing('dns', f('notice'), f('count')), something = some(f('count'))
-const base = widget('satorusaka.synology.drives', '1.0.1', 'Drives', [drives], {
+const base = widget('satorusaka.synology.drives', '1.1.0', 'Drives', [drives], {
   '2x2': column(0, empty, when(spread(6, heading('dns', 'Drives'), bays(64, 4, true), headline), something)),
   '4x2': column(0, empty, when(spread(8, top, bays(94, 8)), something)),
-  '4x4': column(0, empty, when(column(10, top, bays(84, 8), fitList(f('drives'), { limit: most.drives, row: drive, remainder: more('drive', 'drives') })), something)),
+  '4x3..4x6': column(0, empty, when(column(10, top, bays(84, 8), fitList(f('drives'), { limit: most.drives, row: drive, remainder: more('drive', 'drives') })), something)),
 }, {}, palette)
 
 const sampleDrive = (bay: number, temperature: number, state = 'good', note = 'Healthy', kind = 'HDD') => ({ name: `Drive ${bay}`, state, level: inks.indexOf(state), note, kind, temperature })

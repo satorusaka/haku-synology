@@ -27,11 +27,11 @@ const volume = (tall: boolean) => (item: Item) => modify(lines(tall ? 6 : 5,
 const volumes = (tall: boolean) => when(column(tall ? 8 : 6, heading('hard_drive', 'Storage'),
   fitList(f('volumes'), { limit: most.volumes, row: volume(tall), remainder: more('volume', 'volumes') })), something)
 
-const base = widget('satorusaka.synology.storage', '1.0.1', 'Storage', [storage], {
+const base = widget('satorusaka.synology.storage', '1.1.0', 'Storage', [storage], {
   '2x1': column(0, when(level(text(f('notice'), 'body', { size: 12, lines: 3 }), 'secondary'), is(f('count'), 0)), when(spread(4, apart(6, wide(name(f('name'))), reading(f('used'), '%')), warned(f('full'), ink => bar(f('used'), 7, ink)), free(top)), something)),
   '2x2': column(0, empty, when(spread(4, row(6, mark(f('state'), 15), wide(name(f('name')))), middle(0, ring(74)), middle(0, free(top))), something)),
   '4x2': column(0, empty, volumes(false)),
-  '4x4': column(0, empty, volumes(true)),
+  '4x3..4x6': column(0, empty, volumes(true)),
 }, {}, palette)
 
 const sampleVolume = (name: string, state: string, note: string, used: number, usedText: string, totalText: string, freeText: string) => ({ name, state, note, used, usedText, totalText, freeText, full: used >= 90 })
